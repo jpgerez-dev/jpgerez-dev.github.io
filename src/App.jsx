@@ -11,14 +11,14 @@ const PROJECTS = [
   {
     n: '01',
     title: 'JFA Distribuciones',
-    kind: 'Backend · TFI Diseño de Sistemas · UTN FRT · 2023',
-    text: 'API REST del módulo de usuarios (registro, inicio de sesión, listado y baja) para el sistema web de una distribuidora de materiales eléctricos. Trabajo en equipo de cuatro personas.',
+    kind: 'Análisis, diseño y documentación · TFI Diseño de Sistemas · UTN FRT · 2023',
+    text: 'Sistema web para una distribuidora de materiales eléctricos, hecho en un equipo de cuatro personas. Participé en el análisis y diseño, colaboré con partes puntuales del código y me encargué de mantener, documentar y publicar el proyecto.',
     points: [
-      'Autenticación con tokens JWT y contraseñas con hash Argon2.',
-      'Persistencia en MySQL con JPA/Hibernate; dependencias con Maven.',
-      'Credenciales fuera del código, validaciones y protección contra XSS.',
+      'Informe de 36 páginas: casos de uso, modelo de dominio y diagramas de secuencia, clases y despliegue.',
+      'Repositorio documentado: README, credenciales fuera del código, validaciones y protección contra XSS.',
+      'Demo publicada en la nube con Docker (Render) y base MySQL (Aiven).',
     ],
-    tags: ['Java 21', 'Spring Boot', 'JWT', 'Argon2', 'MySQL'],
+    tags: ['Análisis y diseño', 'UML', 'MySQL', 'Docker', 'Documentación'],
     href: GITHUB + '/DS_TFI_backend',
     demo: 'https://ds-tfi-backend.onrender.com/',
     note: 'Demo pública en un servidor gratuito: la primera carga puede tardar cerca de 1 minuto. No cargues datos reales.',
@@ -55,10 +55,11 @@ const MINI = [
 ]
 
 const SKILLS = [
-  { label: 'Lenguajes', items: ['Java', 'JavaScript', 'C#', 'C++'] },
-  { label: 'Desarrollo web', items: ['React', 'HTML5', 'CSS3', 'Spring Boot'] },
+  { label: 'Lenguajes', items: ['Java', 'C#', 'JavaScript', 'C++'] },
+  { label: 'Desarrollo web', items: ['React', 'HTML5', 'CSS3'] },
   { label: 'Bases de datos', items: ['MySQL', 'MariaDB'] },
-  { label: 'Herramientas', items: ['Git', 'GitHub', 'Maven'] },
+  { label: 'Herramientas', items: ['Git', 'GitHub', 'Docker (básico)'] },
+  { label: 'En formación', items: ['.NET', 'ASP.NET Core Web API', 'MVC', 'Entity Framework'] },
 ]
 
 const STATS = [['4.º', 'año de Ingeniería'], ['3', 'proyectos destacados'], ['1', 'hackathon']]
@@ -70,12 +71,12 @@ const FACTS = [
   ['Busco', 'Trainee, junior o pasantía'],
 ]
 
-const ROLE = 'Estudiante de Ingeniería en Sistemas · Java, Spring Boot, MySQL y React'
+const ROLE = 'Estudiante de Ingeniería en Sistemas · Java, C#/.NET, SQL y React'
 
 // Frases que se escriben y borran debajo del nombre.
 const ROLES = [
   'Estudiante de Ingeniería en Sistemas',
-  'Backend con Java y Spring Boot',
+  'Aprendiendo backend con C# y .NET',
   'Bases de datos con MySQL',
   'Desarrollo web con React',
 ]
@@ -165,8 +166,9 @@ export default function App() {
             <h1>Juan Pablo <em>Gerez</em></h1>
             <p className="role"><span className="sr-only">{ROLE}</span><Typewriter phrases={ROLES} still={ROLE} /></p>
             <p className="lead">
-              Estudiante de 4.º año de Ingeniería en Sistemas de Información en la UTN FRT, con práctica en desarrollo
-              backend (Java, Spring Boot), bases de datos relacionales y desarrollo web. Busco ganar experiencia profesional en el área de sistemas.
+              Estudiante de 4.º año de Ingeniería en Sistemas de Información en la UTN FRT, con práctica en programación
+              orientada a objetos (Java), bases de datos relacionales, análisis y diseño de sistemas y desarrollo web.
+              Actualmente me formo en backend con C# y .NET. Busco ganar experiencia profesional en el área de sistemas.
             </p>
             <div className="cta">
               <a className="btn primary" href="./CV_Juan_Pablo_Gerez_Harvard.pdf" download>Descargar CV</a>
@@ -192,7 +194,8 @@ export default function App() {
             <div className="about">
               <p>
                 Curso 4.º año de Ingeniería en Sistemas de Información. Tengo práctica en proyectos académicos y propios
-                de backend, bases de datos y desarrollo web.
+                de bases de datos, análisis y diseño y desarrollo web, y hoy estoy aprendiendo desarrollo backend con C# y
+                .NET (Web API, MVC y Entity Framework).
               </p>
               <p>
                 Me importa dejar el trabajo documentado y reproducible: READMEs claros, scripts que corren de punta a punta
