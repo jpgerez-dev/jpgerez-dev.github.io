@@ -25,7 +25,7 @@ const PROFILE = {
     location: 'Las Talitas, Tucumán, Argentina',
     about: [
       'Curso 4.º año de Ingeniería en Sistemas de Información en la UTN FRT. Tengo base en bases de datos relacionales, en análisis y diseño de sistemas y en programación orientada a objetos: hice aplicaciones de escritorio en Java conectadas a MySQL.',
-      'Hoy me estoy formando en Python y en IA aplicada: agentes, automatizaciones y APIs. Participé en dos hackathons, donde vi de cerca cómo se construyen proyectos con agentes de IA.',
+      'Hoy me estoy formando en Python y en IA aplicada: agentes, automatizaciones y APIs. Participé en un hackathon de Solana con el equipo de MatePay y en una sesión introductoria sobre cómo construir agentes de IA.',
       'Me importa dejar el trabajo documentado y fácil de retomar. Pregunto cuando algo no me cierra y trabajo bien en equipo.',
     ],
     facts: [
@@ -40,20 +40,20 @@ const PROFILE = {
     role: 'Information Systems Engineering student',
     intro: "I'm in my fourth year, currently learning Python, artificial intelligence and automation.",
     status: 'Open to trainee, junior or internship roles',
-    badge: ['4th year', 'Systems Engineering'],
+    badge: ['4th year', 'Information Systems Eng.'],
     location: 'Las Talitas, Tucumán, Argentina',
     about: [
-      "I'm a fourth-year Information Systems Engineering student at UTN FRT (Universidad Tecnológica Nacional, Tucumán). I have a foundation in relational databases, systems analysis and design, and object-oriented programming: I built desktop applications in Java connected to MySQL.",
-      "I'm currently learning Python and applied AI: agents, automation and APIs. I took part in two hackathons, where I saw up close how projects built with AI agents come together.",
-      "I care about leaving my work documented and easy to pick up. I ask questions when something doesn't add up, and I work well in a team.",
+      "I'm a fourth-year Information Systems Engineering student at UTN FRT (Universidad Tecnológica Nacional, Tucumán). I have a foundation in relational databases, systems analysis and design, and object-oriented programming: I've built Java desktop applications connected to MySQL.",
+      "I'm currently learning Python and applied AI: agents, automation and APIs. I took part in a Solana hackathon with the MatePay team and in an introductory session on building AI agents.",
+      "I care about documenting my work so it's easy to pick up later. I ask questions when something doesn't add up, and I work well in a team.",
     ],
     facts: [
-      ['Degree', 'Information Systems Engineering, UTN FRT'],
-      ['Year', '4th'],
+      ['Program', 'Information Systems Engineering, UTN FRT'],
+      ['Year', '4th of 5'],
       ['Location', 'Las Talitas, Tucumán, Argentina'],
       ['Looking for', 'Trainee, junior or internship role'],
     ],
-    contact: "I'm looking for my first professional experience: a trainee, junior or internship role. Email me and let's talk.",
+    contact: "I'm looking for my first professional role: a trainee, junior or internship position. Email me and let's talk.",
   },
 }
 
@@ -64,7 +64,7 @@ const PROJECTS = [
     dir: 'gestion-de-datos/',
     repo: GITHUB + '/TFI-Gestion_De_Datos',
     tags: ['MySQL', 'MariaDB', 'SQL', 'Modelado de datos'],
-    highlight: { value: '44', es: 'tablas relacionadas', en: 'related tables' },
+    highlight: { value: '44', es: 'tablas relacionadas', en: 'interrelated tables' },
     es: {
       year: '2023',
       title: 'Modelo relacional en MySQL',
@@ -102,7 +102,7 @@ const PROJECTS = [
       text: 'Sistema web para una distribuidora de materiales eléctricos. Mi parte:',
       points: [
         'Análisis y diseño: casos de uso, modelo de dominio y diagramas de secuencia, clases y despliegue (informe de 36 páginas).',
-        'En 2026 subí el proyecto a mi GitHub y lo documenté: README, credenciales fuera del código y validaciones.',
+        'En 2026 subí el proyecto a mi GitHub: escribí el README, saqué las credenciales del código y agregué validaciones.',
         'Publiqué una demo en la nube con Docker (Render) y base de datos MySQL (Aiven).',
       ],
       note: 'La demo está en un servidor gratuito: la primera carga puede tardar cerca de un minuto. No cargues datos reales.',
@@ -111,13 +111,13 @@ const PROJECTS = [
       year: '2023, demo in 2026',
       title: 'JFA Distribuciones',
       context: 'Final project for Systems Design, UTN FRT, in a team of four',
-      text: 'Web system for an electrical supplies distributor. My part:',
+      text: 'Web application for an electrical supplies distributor. My contributions:',
       points: [
         'Analysis and design: use cases, domain model, and sequence, class and deployment diagrams (36-page report).',
-        'In 2026 I uploaded the project to my GitHub and documented it: README, credentials kept out of the code, and validations.',
-        'Deployed a cloud demo with Docker (Render) and a MySQL database (Aiven).',
+        'In 2026 I published the project on my GitHub: I wrote the README, kept credentials out of the code and added validations.',
+        'I deployed a demo to the cloud with Docker (Render) and a MySQL database (Aiven).',
       ],
-      note: "The demo runs on a free server: the first load can take about a minute. Please don't enter real data.",
+      note: "The demo runs on a free-tier server, so the first load can take about a minute. Please don't enter real data.",
     },
   },
 ]
@@ -139,14 +139,14 @@ const PRACTICE = [
 const HACKATHONS = [
   {
     date: '2026-10',
-    links: [{ href: GITHUB + '/matepay', es: 'Ver el proyecto del equipo', en: "See the team's project" }],
+    links: [{ href: GITHUB + '/matepay', es: 'Ver el proyecto del equipo', en: "View the team's project" }],
     es: {
       title: 'Hackathon Solana x Superteam Argentina (Road to Colosseum)',
       text: 'Integrante del equipo de MatePay, un prototipo de pagos en USDC con QR de Solana Pay. Acompañé el desarrollo y la presentación final.',
     },
     en: {
       title: 'Solana x Superteam Argentina Hackathon (Road to Colosseum)',
-      text: 'Member of the MatePay team, a prototype for USDC payments with Solana Pay QR codes. I supported the development and the final presentation.',
+      text: 'Member of the team behind MatePay, a prototype for USDC payments using Solana Pay QR codes. I supported the team during development and at the final presentation.',
     },
   },
   {
@@ -189,7 +189,7 @@ const TECH = {
   'GitHub': { logo: 'github' },
   'VS Code': { logo: 'vscode' },
   'Docker': { logo: 'docker' },
-  'Docker (básico)': { logo: 'docker', en: 'Docker (basic)' },
+  'Docker (básico)': { logo: 'docker', en: 'Docker (basics)' },
   'FastAPI': { logo: 'fastapi' },
   'n8n': { logo: 'n8n' },
   'React': { logo: 'react' },
@@ -215,7 +215,7 @@ const UI = {
     projects: 'Proyectos',
     projectsLead: 'Trabajos de la facultad en los que hice una parte concreta que puedo explicar.',
     practice: 'Prácticas',
-    hackathons: 'Hackathons',
+    hackathons: 'Hackathons y eventos',
     certs: 'Certificados',
     stack: 'Stack',
     contact: 'Hablemos',
@@ -238,9 +238,9 @@ const UI = {
     nav: { 'sobre-mi': 'About', proyectos: 'Projects', hackathons: 'Hackathons', stack: 'Stack', contacto: 'Contact' },
     about: 'About me',
     projects: 'Projects',
-    projectsLead: 'University projects where I did a specific part that I can explain in detail.',
+    projectsLead: 'University projects where I handled a specific part that I can explain.',
     practice: 'Practice projects',
-    hackathons: 'Hackathons',
+    hackathons: 'Hackathons & events',
     certs: 'Certificates',
     stack: 'Stack',
     contact: "Let's talk",
@@ -518,7 +518,7 @@ export default function App() {
             {SHOW_PHOTO && (
               <figure className="portrait">
                 <div className="frame">
-                  <img src="./juan-pablo.jpg" alt={t.photoAlt} width="320" height="400" />
+                  <img src="./juan-pablo.jpg" alt={t.photoAlt} width="800" height="1000" />
                 </div>
                 <figcaption className="badge">
                   <strong>{me.badge[0]}</strong>
