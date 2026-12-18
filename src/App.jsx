@@ -246,6 +246,7 @@ const UI = {
     contact: "Let's talk",
     cv: 'Download CV',
     cvLang: 'ES', // el CV está en español
+    cvLangLong: 'in Spanish',
     cvPdf: 'Download CV (PDF, in Spanish)',
     emailMe: 'Email me',
     repo: 'Repository',
@@ -506,7 +507,7 @@ export default function App() {
               <div className="cta">
                 <a className="btn primary" href={CV} download>
                   <Icon name="download" />{t.cv}
-                  {t.cvLang && <span className="pill" title={t.cvPdf}><span aria-hidden="true">{t.cvLang}</span><span className="sr-only"> ({t.cvPdf})</span></span>}
+                  {t.cvLang && <span className="pill" title={t.cvLangLong}><span aria-hidden="true">{t.cvLang}</span><span className="sr-only"> ({t.cvLangLong})</span></span>}
                 </a>
                 <Ext className="btn" href={GITHUB}><Icon name="github" />GitHub</Ext>
                 <Ext className="btn" href={LINKEDIN}><Icon name="linkedin" />LinkedIn</Ext>
