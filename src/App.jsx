@@ -103,7 +103,7 @@ const PROJECTS = [
       points: [
         'Análisis y diseño: casos de uso, modelo de dominio y diagramas de secuencia, clases y despliegue (informe de 36 páginas).',
         'En 2026 subí el proyecto a mi GitHub: escribí el README, saqué las credenciales del código y agregué validaciones.',
-        'Publiqué una demo en la nube con Docker (Render) y base de datos MySQL (Aiven).',
+        'Publiqué una demo en la nube con Docker (Render). Cuando Aiven discontinuó su plan gratis de MySQL, migré la base a TiDB Cloud, compatible con MySQL, sin tocar el código.',
       ],
       note: 'La demo está en un servidor gratuito: la primera carga puede tardar cerca de un minuto. No cargues datos reales.',
     },
@@ -115,7 +115,7 @@ const PROJECTS = [
       points: [
         'Analysis and design: use cases, domain model, and sequence, class and deployment diagrams (36-page report).',
         'In 2026 I published the project on my GitHub: I wrote the README, kept credentials out of the code and added validations.',
-        'I deployed a demo to the cloud with Docker (Render) and a MySQL database (Aiven).',
+        'I deployed a demo to the cloud with Docker (Render). When Aiven retired its free MySQL plan, I moved the database to TiDB Cloud, which is MySQL-compatible, without changing the code.',
       ],
       note: "The demo runs on a free-tier server, so the first load can take about a minute. Please don't enter real data.",
     },
