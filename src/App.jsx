@@ -1,283 +1,278 @@
-import { useEffect, useRef, useState } from 'react'
+import '@fontsource/vt323'
+import '@fontsource/ibm-plex-mono/400.css'
+import '@fontsource/ibm-plex-mono/600.css'
 
-// Poné false para ocultar tu foto en todo el sitio.
+// ─────────────────────────────────────────────────────────────
+// Datos del portfolio. Para actualizarlo, alcanza con editar esto.
+// Regla: solo va lo que hiciste vos y podés explicar en una entrevista.
+// ─────────────────────────────────────────────────────────────
+
+// Poné false para ocultar tu foto.
 const SHOW_PHOTO = true
 
-const LINKEDIN = 'https://www.linkedin.com/in/juan-pablo-gerez-153898381'
+const LINKEDIN = 'https://www.linkedin.com/in/juan-pablo-gerez'
 const GITHUB = 'https://github.com/jpgerez-dev'
 const MAIL = 'jpgerez.sistemas@gmail.com'
+const CV = './CV_Juan_Pablo_Gerez.pdf'
+
+const PROFILE = 'Estudiante de 4.º año de Ingeniería en Sistemas de Información (UTN FRT). Me estoy formando en Python, inteligencia artificial y automatizaciones.'
+const STATUS = 'Buscando trainee, junior o pasantía'
+
+const ABOUT = [
+  'Curso 4.º año de Ingeniería en Sistemas de Información en la UTN FRT. Tengo base en bases de datos relacionales, en análisis y diseño de sistemas y en programación orientada a objetos: hice aplicaciones de escritorio en Java conectadas a MySQL.',
+  'Hoy me estoy formando en Python y en IA aplicada: agentes, automatizaciones y APIs. Participé en dos hackathons, donde vi de cerca cómo se construyen proyectos con agentes de IA.',
+  'Me importa dejar el trabajo documentado y fácil de retomar. Pregunto cuando algo no me cierra y trabajo bien en equipo.',
+]
+
+const FACTS = [
+  ['carrera', 'Ingeniería en Sistemas de Información, UTN FRT'],
+  ['año', '4.º'],
+  ['ubicación', 'Las Talitas, Tucumán'],
+  ['busco', 'Trainee, junior o pasantía'],
+]
 
 const PROJECTS = [
   {
-    n: '01',
-    title: 'JFA Distribuciones',
-    kind: 'Análisis, diseño y documentación · TFI Diseño de Sistemas · UTN FRT · 2023',
-    text: 'Sistema web para una distribuidora de materiales eléctricos, hecho en un equipo de cuatro personas. Participé en el análisis y diseño, colaboré con partes puntuales del código y me encargué de mantener, documentar y publicar el proyecto.',
-    points: [
-      'Informe de 36 páginas: casos de uso, modelo de dominio y diagramas de secuencia, clases y despliegue.',
-      'Repositorio documentado: README, credenciales fuera del código, validaciones y protección contra XSS.',
-      'Demo publicada en la nube con Docker (Render) y base MySQL (Aiven).',
-    ],
-    tags: ['Análisis y diseño', 'UML', 'MySQL', 'Docker', 'Documentación'],
-    href: GITHUB + '/DS_TFI_backend',
-    demo: 'https://ds-tfi-backend.onrender.com/',
-    note: 'Demo pública en un servidor gratuito: la primera carga puede tardar cerca de 1 minuto. No cargues datos reales.',
-  },
-  {
-    n: '02',
-    title: 'MatePay',
-    kind: 'Hackathon · Solana × Superteam · Oct 2026',
-    text: 'Prototipo de pagos y cobros en USDC mediante QR de Solana Pay y alias, sobre Devnet. Ayudé a desarrollar el frontend en un equipo de tres personas.',
-    points: [
-      'Colaboración continua en el repositorio hasta la presentación final.',
-    ],
-    tags: ['Solana Pay', 'USDC', 'Devnet', 'Frontend'],
-    href: GITHUB + '/matepay',
-    demo: 'https://matepay-five.vercel.app/',
-  },
-  {
-    n: '03',
+    dir: 'gestion-de-datos/',
+    year: '2023',
     title: 'Modelo relacional en MySQL',
-    kind: 'Base de datos · TFI Gestión de Datos · UTN FRT · 2023',
-    text: 'Diseño e implementación de una base de datos relacional de 44 tablas, con scripts de creación y carga de datos y consultas SQL con múltiples joins.',
+    context: 'Trabajo final de Gestión de Datos, UTN FRT',
+    text: 'Diseñé e implementé la base de datos del trabajo final.',
     points: [
-      'Claves foráneas y restricciones de integridad.',
-      'Script reproducible que se ejecuta de punta a punta.',
+      'Modelo relacional de 44 tablas con claves foráneas y restricciones de integridad.',
+      'Scripts de creación y carga de datos que corren de punta a punta.',
+      'Consultas SQL con múltiples joins.',
     ],
-    tags: ['MySQL', 'MariaDB', 'SQL', 'Modelado'],
-    href: GITHUB + '/TFI-Gestion_De_Datos',
+    tags: ['MySQL', 'MariaDB', 'SQL', 'Modelado de datos'],
+    repo: GITHUB + '/TFI-Gestion_De_Datos',
+  },
+  {
+    dir: 'jfa-distribuciones/',
+    year: '2023, demo en 2026',
+    title: 'JFA Distribuciones',
+    context: 'Trabajo final de Diseño de Sistemas, UTN FRT, en un equipo de cuatro',
+    text: 'Sistema web para una distribuidora de materiales eléctricos. Mi parte:',
+    points: [
+      'Análisis y diseño: casos de uso, modelo de dominio y diagramas de secuencia, clases y despliegue (informe de 36 páginas).',
+      'En 2026 subí el proyecto a mi GitHub y lo documenté: README, credenciales fuera del código y validaciones.',
+      'Publiqué una demo en la nube con Docker (Render) y base de datos MySQL (Aiven).',
+    ],
+    tags: ['Análisis y diseño', 'UML', 'Docker', 'MySQL'],
+    repo: GITHUB + '/DS_TFI_backend',
+    demo: 'https://ds-tfi-backend.onrender.com/',
+    note: 'La demo está en un servidor gratuito: la primera carga puede tardar cerca de un minuto. No cargues datos reales.',
   },
 ]
 
-const MINI = [
-  { title: 'Mi Tienda', tags: 'Proyecto de práctica' },
-  { title: 'Práctica de C#', tags: 'C# · ejercicios' },
+const PRACTICE = [
+  { title: 'Mi Tienda', text: 'Práctica del flujo con Git: ramas, pull requests y despliegue automático en Azure Static Web Apps.', href: GITHUB + '/mi-tienda' },
+  { title: 'Práctica de C#', text: 'Ejercicios de programación en C#.', href: GITHUB },
 ]
 
-const SKILLS = [
-  { label: 'Lenguajes', items: ['Java', 'C#', 'JavaScript', 'C++'] },
-  { label: 'Desarrollo web', items: ['React', 'HTML5', 'CSS3'] },
-  { label: 'Bases de datos', items: ['MySQL', 'MariaDB'] },
-  { label: 'Herramientas', items: ['Git', 'GitHub', 'Docker (básico)'] },
-  { label: 'En formación', items: ['.NET', 'ASP.NET Core Web API', 'MVC', 'Entity Framework'] },
+// Orden cronológico.
+const HACKATHONS = [
+  {
+    date: '2026-10',
+    title: 'Hackathon Solana x Superteam Argentina (Road to Colosseum)',
+    text: 'Integrante del equipo de MatePay, un prototipo de pagos en USDC con QR de Solana Pay. Acompañé el desarrollo y la presentación final.',
+    links: [['Ver el proyecto del equipo', GITHUB + '/matepay']],
+  },
+  {
+    date: '2026-10',
+    title: 'BNB Builder Session, Tucumán',
+    text: 'Participante: introducción a la construcción de agentes de IA con BNB Agent Studio.',
+    links: [],
+  },
 ]
 
-const STATS = [['4.º', 'año de Ingeniería'], ['3', 'proyectos destacados'], ['1', 'hackathon']]
-
-const FACTS = [
-  ['Carrera', 'Ing. en Sistemas de Información · UTN FRT'],
-  ['Cursando', '4.º año'],
-  ['Ubicación', 'Las Talitas, Tucumán'],
-  ['Busco', 'Trainee, junior o pasantía'],
+const CERTS = [
+  ['Introduction to Python for Developers', 'DataCamp, dic 2026'],
+  ['Intermediate Python for Developers', 'DataCamp, dic 2026'],
+  ['Introduction to Git', 'DataCamp'],
+  ['Intermediate Git', 'DataCamp'],
+  ['Advanced Git', 'DataCamp'],
 ]
 
-const ROLE = 'Estudiante de Ingeniería en Sistemas · Java, C#/.NET, SQL y React'
-
-// Frases que se escriben y borran debajo del nombre.
-const ROLES = [
-  'Estudiante de Ingeniería en Sistemas',
-  'Aprendiendo backend con C# y .NET',
-  'Bases de datos con MySQL',
-  'Desarrollo web con React',
+const STACK = [
+  ['lenguajes', ['Python', 'Java', 'SQL', 'C#', 'JavaScript']],
+  ['web', ['HTML', 'CSS']],
+  ['bases_de_datos', ['MySQL', 'MariaDB']],
+  ['herramientas', ['Git', 'GitHub', 'VS Code', 'Docker (básico)']],
+  ['aprendiendo', ['FastAPI', 'Agentes de IA', 'n8n', 'React']],
 ]
 
-function Typewriter({ phrases, still }) {
-  const [i, setI] = useState(0)
-  const [text, setText] = useState('')
-  const [deleting, setDeleting] = useState(false)
-  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+// ─────────────────────────────────────────────────────────────
 
-  useEffect(() => {
-    if (reduced) return
-    const full = phrases[i]
-    let delay = deleting ? 35 : 70
-    if (!deleting && text === full) delay = 1800
-    else if (deleting && text === '') delay = 400
-    const t = setTimeout(() => {
-      if (!deleting && text === full) setDeleting(true)
-      else if (deleting && text === '') { setDeleting(false); setI((i + 1) % phrases.length) }
-      else setText(full.slice(0, text.length + (deleting ? -1 : 1)))
-    }, delay)
-    return () => clearTimeout(t)
-  }, [text, deleting, i, phrases, reduced])
-
-  if (reduced) return <span aria-hidden="true">{still}</span>
-  return <span aria-hidden="true">{text}<span className="caret" /></span>
+// Sesión que se "escribe" al cargar la página (solo CSS; respeta "reducir movimiento").
+function Session() {
+  const lines = [
+    { cmd: 'whoami', out: <h1 className="name">Juan Pablo Gerez</h1> },
+    { cmd: 'cat perfil.txt', out: <p className="out">{PROFILE}</p> },
+    { cmd: 'estado', out: <p className="out status">{STATUS}<span className="cursor" aria-hidden="true" /></p> },
+  ]
+  // Tiempos en milisegundos enteros (con decimales el último comando quedaba cortado).
+  let t = 300
+  return (
+    <div className="session">
+      {lines.map(({ cmd, out }) => {
+        const start = t
+        const typed = start + cmd.length * 50
+        t = typed + 550
+        return (
+          <div key={cmd}>
+            <p className="line" style={{ '--d': `${start}ms` }} aria-hidden="true">
+              <span className="ps1">~$</span>{' '}
+              <span className="typed" style={{ '--n': cmd.length, '--d': `${start}ms` }}>{cmd}</span>
+            </p>
+            <div className="show" style={{ '--d': `${typed + 150}ms` }}>{out}</div>
+          </div>
+        )
+      })}
+      <div className="cta show" style={{ '--d': `${t - 200}ms` }}>
+        <a className="btn primary" href={CV} download>Descargar CV</a>
+        <a className="btn" href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
+        <a className="btn" href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  )
 }
 
-function Reveal({ children, className = '' }) {
-  const ref = useRef(null)
-  const [on, setOn] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el || !('IntersectionObserver' in window)) return setOn(true)
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setOn(true); io.disconnect() }
-    }, { threshold: 0.12 })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-  return <div ref={ref} className={`reveal ${on ? 'in' : ''} ${className}`}>{children}</div>
+// Título de sección con forma de comando. El lector de pantalla lee solo el nombre.
+function Cmd({ id, label, children }) {
+  return (
+    <h2 id={id} className="cmd" aria-label={label}>
+      <span className="ps1" aria-hidden="true">~$</span> <span aria-hidden="true">{children}</span>
+    </h2>
+  )
 }
 
 export default function App() {
-  const bar = useRef(null)
-
-  useEffect(() => {
-    let raf = 0
-    const update = () => {
-      raf = 0
-      const h = document.documentElement
-      const max = h.scrollHeight - h.clientHeight
-      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`
-    }
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    update()
-    return () => { window.removeEventListener('scroll', onScroll); if (raf) cancelAnimationFrame(raf) }
-  }, [])
-
   return (
     <>
-      <div className="aurora" aria-hidden="true"><span /><span /><span /></div>
-      <div className="progress" ref={bar} />
-      <header className="nav">
-        <div className="wrap nav-in">
-          <a className="brand" href="#inicio">
-            <span className="logo">JPG</span>
-            <span className="brand-text">
-              <strong>Juan Pablo Gerez</strong>
-              <small>Portfolio · Estudiante de Ingeniería en Sistemas</small>
-            </span>
-          </a>
-          <nav>
-            <a href="#sobre-mi">Sobre mí</a>
-            <a href="#proyectos">Proyectos</a>
-            <a href="#stack">Stack</a>
-            <a href="#contacto">Contacto</a>
+      <header className="bar">
+        <div className="wrap bar-in">
+          <a className="host" href="#inicio">juan-pablo@portfolio:~</a>
+          <nav aria-label="Secciones">
+            <a href="#sobre-mi">sobre mí</a>
+            <a href="#proyectos">proyectos</a>
+            <a href="#hackathons">hackathons</a>
+            <a href="#stack">stack</a>
+            <a href="#contacto">contacto</a>
           </nav>
         </div>
       </header>
 
-      <main>
-        <section id="inicio" className="hero wrap">
-          <div className="hero-text">
-            <span className="pill"><i /> Disponible para trabajar</span>
-            <h1>Juan Pablo <em>Gerez</em></h1>
-            <p className="role"><span className="sr-only">{ROLE}</span><Typewriter phrases={ROLES} still={ROLE} /></p>
-            <p className="lead">
-              Estudiante de 4.º año de Ingeniería en Sistemas de Información en la UTN FRT, con práctica en programación
-              orientada a objetos (Java), bases de datos relacionales, análisis y diseño de sistemas y desarrollo web.
-              Actualmente me formo en backend con C# y .NET. Busco ganar experiencia profesional en el área de sistemas.
-            </p>
-            <div className="cta">
-              <a className="btn primary" href="./CV_Juan_Pablo_Gerez_Harvard.pdf" download>Descargar CV</a>
-              <a className="btn" href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
-              <a className="btn" href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
-            </div>
-          </div>
+      <main className="wrap">
+        <section id="inicio" className="hero">
+          <Session />
           {SHOW_PHOTO && (
-            <div className="photo">
-              <img className="avatar" src="./juan-pablo.jpg" alt="Juan Pablo Gerez" width="320" height="320" />
-            </div>
+            <figure className="photo">
+              <img src="./juan-pablo.jpg" alt="Juan Pablo Gerez" width="320" height="400" />
+            </figure>
           )}
-          <dl className="stats">
-            {STATS.map(([a, b]) => (<div key={b}><dt>{a}</dt><dd>{b}</dd></div>))}
-          </dl>
         </section>
 
-        <section id="sobre-mi" className="wrap sec">
-          <Reveal>
-            <p className="eyebrow">Sobre mí</p>
-            <h2>Bases sólidas y ganas de aprender haciendo.</h2>
-            <div className="about-grid">
-            <div className="about">
-              <p>
-                Curso 4.º año de Ingeniería en Sistemas de Información. Tengo práctica en proyectos académicos y propios
-                de bases de datos, análisis y diseño y desarrollo web, y hoy estoy aprendiendo desarrollo backend con C# y
-                .NET (Web API, MVC y Entity Framework).
-              </p>
-              <p>
-                Me importa dejar el trabajo documentado y reproducible: READMEs claros, scripts que corren de punta a punta
-                y credenciales fuera del código. Trabajo bien en equipo, soy proactivo y responsable.
-              </p>
-            </div>
+        <section className="sec" aria-labelledby="sobre-mi">
+          <Cmd id="sobre-mi" label="Sobre mí">cat sobre-mi.txt</Cmd>
+          <div className="about">
+            <div className="prose">{ABOUT.map((p) => <p key={p}>{p}</p>)}</div>
             <dl className="facts">
               {FACTS.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{v}</dd></div>))}
             </dl>
-            </div>
-          </Reveal>
-        </section>
-
-        <section id="proyectos" className="wrap sec">
-          <Reveal>
-            <p className="eyebrow">Proyectos</p>
-            <h2>Lo que construí.</h2>
-          </Reveal>
-          <div className="grid">
-            {PROJECTS.map((p) => (
-              <Reveal key={p.n} className="card-wrap">
-                <article className="card">
-                  <div className="card-top"><span className="num">{p.n}</span><span className="kind">{p.kind}</span></div>
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
-                  <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
-                  <div className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
-                  <div className="card-actions">
-                    <a className="link" href={p.href} target="_blank" rel="noreferrer">Ver repositorio →</a>
-                    {p.demo && <a className="demo" href={p.demo} target="_blank" rel="noreferrer">Ver demo</a>}
-                  </div>
-                  {p.note && <p className="demo-note">{p.note}</p>}
-                </article>
-              </Reveal>
-            ))}
           </div>
-          <Reveal>
-            <div className="mini">
-              {MINI.map((m) => (
-                <a key={m.title} href={GITHUB} target="_blank" rel="noreferrer">
-                  <strong>{m.title}</strong><span>{m.tags}</span>
-                </a>
-              ))}
-            </div>
-          </Reveal>
         </section>
 
-        <section id="stack" className="wrap sec">
-          <Reveal>
-            <p className="eyebrow">Stack</p>
-            <h2>Tecnologías con las que trabajo.</h2>
-            <div className="skills">
-              {SKILLS.map((g) => (
-                <div key={g.label}>
-                  <h4>{g.label}</h4>
-                  <div className="chips">{g.items.map((i) => <span key={i}>{i}</span>)}</div>
+        <section className="sec" aria-labelledby="proyectos">
+          <Cmd id="proyectos" label="Proyectos">ls proyectos/</Cmd>
+          {PROJECTS.map((p) => (
+            <article key={p.dir} className="project">
+              <p className="path"><span>{p.dir}</span><span className="dim">{p.year}</span></p>
+              <h3>{p.title}</h3>
+              <p className="dim">{p.context}</p>
+              <p>{p.text}</p>
+              <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
+              <p className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</p>
+              <p className="actions">
+                <a href={p.repo} target="_blank" rel="noreferrer">Ver repositorio</a>
+                {p.demo && <a href={p.demo} target="_blank" rel="noreferrer">Ver demo</a>}
+              </p>
+              {p.note && <p className="note"># {p.note}</p>}
+            </article>
+          ))}
+
+          <h3 className="sub">Prácticas</h3>
+          <ul className="practice">
+            {PRACTICE.map((m) => (
+              <li key={m.title}>
+                <a href={m.href} target="_blank" rel="noreferrer">{m.title}</a>
+                <span className="dim">{m.text}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="sec" aria-labelledby="hackathons">
+          <Cmd id="hackathons" label="Hackathons">cat hackathons.log</Cmd>
+          <ol className="log">
+            {HACKATHONS.map((h) => (
+              <li key={h.title}>
+                <span className="stamp">[{h.date}]</span>
+                <div>
+                  <h3>{h.title}</h3>
+                  <p>{h.text}</p>
+                  {h.links.map(([label, href]) => (
+                    <p key={href} className="actions"><a href={href} target="_blank" rel="noreferrer">{label}</a></p>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </Reveal>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        <section id="contacto" className="wrap sec">
-          <Reveal>
-            <div className="contact">
-              <div>
-                <p className="eyebrow">Contacto</p>
-                <h2>¿Hablamos?</h2>
-                <p className="muted">Estoy buscando una oportunidad (trainee, junior o pasantía) para ganar experiencia en sistemas.</p>
-              </div>
-              <div className="contact-links">
-                <a href={`mailto:${MAIL}`}>{MAIL}</a>
-                <a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
-                <a href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
-                <a href="./CV_Juan_Pablo_Gerez_Harvard.pdf" download>Descargar CV (PDF)</a>
-              </div>
-            </div>
-          </Reveal>
+        <section className="sec" aria-labelledby="certificados">
+          <Cmd id="certificados" label="Certificados">ls certificados/</Cmd>
+          <ul className="certs">
+            {CERTS.map(([name, where]) => (
+              <li key={name}><span className="ok" aria-hidden="true">✓</span>{name} <span className="dim">({where})</span></li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="sec" aria-labelledby="stack">
+          <Cmd id="stack" label="Stack">cat stack.json</Cmd>
+          <pre className="json">
+            <code>
+              {'{\n'}
+              {STACK.map(([k, items], i) => (
+                <span key={k}>
+                  {'  '}<span className="key">"{k}"</span>{': ['}
+                  {items.map((it, j) => (
+                    <span key={it}><span className="str">"{it}"</span>{j < items.length - 1 ? ', ' : ''}</span>
+                  ))}
+                  {']'}{i < STACK.length - 1 ? ',' : ''}{'\n'}
+                </span>
+              ))}
+              {'}'}
+            </code>
+          </pre>
+        </section>
+
+        <section className="sec" aria-labelledby="contacto">
+          <Cmd id="contacto" label="Contacto">./contacto.sh</Cmd>
+          <p className="prose">Busco mi primera experiencia profesional: trainee, junior o pasantía. Escribime y lo hablamos.</p>
+          <dl className="facts contact">
+            <div><dt>mail</dt><dd><a href={`mailto:${MAIL}`}>{MAIL}</a></dd></div>
+            <div><dt>linkedin</dt><dd><a href={LINKEDIN} target="_blank" rel="noreferrer">linkedin.com/in/juan-pablo-gerez</a></dd></div>
+            <div><dt>github</dt><dd><a href={GITHUB} target="_blank" rel="noreferrer">github.com/jpgerez-dev</a></dd></div>
+            <div><dt>cv</dt><dd><a href={CV} download>Descargar CV (PDF)</a></dd></div>
+          </dl>
         </section>
       </main>
 
-      <footer className="wrap foot">© {new Date().getFullYear()} Juan Pablo Gerez · Las Talitas, Tucumán</footer>
+      <footer className="wrap foot">
+        <span className="ps1">~$</span> exit
+        <span className="dim">© {new Date().getFullYear()} Juan Pablo Gerez, Las Talitas, Tucumán</span>
+      </footer>
     </>
   )
 }
